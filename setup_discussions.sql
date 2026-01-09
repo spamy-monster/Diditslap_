@@ -1,0 +1,24 @@
+-- Add Discussions and Comments tables
+USE diditslap_db;
+
+CREATE TABLE IF NOT EXISTS discussions (
+  id VARCHAR(255) PRIMARY KEY,
+  movieId VARCHAR(255) NOT NULL,
+  userId VARCHAR(255) NOT NULL,
+  userName VARCHAR(255),
+  title VARCHAR(255) NOT NULL,
+  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (movieId) REFERENCES movies(id) ON DELETE CASCADE,
+  FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+  id VARCHAR(255) PRIMARY KEY,
+  discussionId VARCHAR(255) NOT NULL,
+  userId VARCHAR(255) NOT NULL,
+  userName VARCHAR(255),
+  content TEXT NOT NULL,
+  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (discussionId) REFERENCES discussions(id) ON DELETE CASCADE,
+  FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+);
